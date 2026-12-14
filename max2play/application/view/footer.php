@@ -98,7 +98,7 @@
 	
 	<?php
 
-if ($_REQUEST['action'] == 'reboot') {
+if (isset($_REQUEST['action']) && $_REQUEST['action'] == 'reboot') {
     // to preload loading-gif on Restart ?>
 <div id="preload"></div>
 <script type="text/javascript">

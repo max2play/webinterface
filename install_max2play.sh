@@ -1,4 +1,7 @@
 #!/bin/bash
+if [[ -r /etc/os-release ]] && ( . /etc/os-release && [[ ${VERSION_CODENAME:-} == trixie ]] ); then
+    exec bash "$(dirname -- "$0")/CONFIG_SYSTEM/trixie/install.sh" "$@"
+fi
 # Preparations for different Systems: ODROID U3/C1/Raspberry PI
 echo "#### Max2Play-Installer for ODROID U3/C1/Raspberry PI ####"
 echo "This script installs Max2Play-Scripts to /opt/max2play and the webinterface to /var/www/max2play"

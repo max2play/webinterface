@@ -1,0 +1,12 @@
+[Unit]
+Description=Max2Play Squeezelite
+After=sound.target network-online.target
+Wants=network-online.target
+
+[Service]
+User=m2paudio
+SupplementaryGroups=audio
+EnvironmentFile=/opt/max2play/audioplayer.conf
+ExecStart=/bin/bash /opt/max2play/trixie-player.sh squeezelite $SQUEEZELITE_PARAMETER
+Restart=on-failure
+RestartSec=10

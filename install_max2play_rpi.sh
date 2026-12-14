@@ -1,4 +1,7 @@
 #!/bin/bash
+if [[ -r /etc/os-release ]] && ( . /etc/os-release && [[ ${VERSION_CODENAME:-} == trixie ]] ); then
+    exec bash "$(dirname -- "$0")/CONFIG_SYSTEM/trixie/install.sh" "$@"
+fi
 echo "#### Max2Play-Installer for Raspberry PI Bookworm Raspbian Lite ####"
 echo "This script installs Max2Play-Scripts to /opt/max2play and the webinterface to /var/www/max2play"
 echo " - On first start it will do an update/upgrade and expand filesystem and get Max2Play files - then it automatically rebootes"

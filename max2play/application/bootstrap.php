@@ -12,7 +12,7 @@ $debuglog = array(); // Log for Scripts and other stuff
 $directory = APPLICATION_PATH . '/../locale';
 
 $domain = 'max2play';
-$lang = strtolower(substr($_SERVER['HTTP_ACCEPT_LANGUAGE'], 0, 2));
+$lang = isset($_SERVER['HTTP_ACCEPT_LANGUAGE']) ? strtolower(substr($_SERVER['HTTP_ACCEPT_LANGUAGE'], 0, 2)) : 'en';
 
 if (file_exists($directory . '/' . $lang . '/LC_MESSAGES/' . $domain . '.mo')) {
     if ($lang == 'de')

@@ -156,7 +156,7 @@ class Service
         if ($command != '') {
             $startcom = $command;
         } else {
-            $startcom = 'sudo /etc/init.d/' . $name . ' start 2>&1';
+            $startcom = $this->playerCommand($name, 'start') . ' 2>&1';
         }
         
         if (! $rootstart) {
@@ -211,7 +211,7 @@ class Service
         if ($command != '') {
             $stopcom = str_replace('$PID', $pid, $command);
         } else {
-            $stopcom = 'sudo /etc/init.d/' . $name . ' stop';
+            $stopcom = $this->playerCommand($name, 'stop');
         }
         
         if (! $rootstop) {
@@ -289,7 +289,7 @@ class Service
             return $shellanswer;
         }
         
-        $startcom = 'sudo /etc/init.d/' . $name . ' restart';
+        $startcom = $this->playerCommand($name, 'restart');
         
         $this->writeDynamicScript(array(
             $startcom
@@ -586,6 +586,9 @@ class Service
         
         $fp = fopen($this->dynamicScript, 'w+');
         
+        if ($fp === false) {
+            return false;
+        }
         fwrite($fp, "#!/bin/bash\n");
         
         if(is_array($script)){
@@ -907,15 +910,18 @@ class Service
         return $this->info->hardware;
     }
 
+    private function playerCommand($name, $action)
+    {
+        if (in_array($name, array('squeezelite', 'shairport'), true)
+            && is_file('/etc/systemd/system/max2play-' . $name . '.service')) {
+            return 'sudo /usr/bin/systemctl ' . $action . ' max2play-' . $name . '.service';
+        }
+        return 'sudo /etc/init.d/' . escapeshellarg($name) . ' ' . $action;
+    }
+
     public function getFreeDiskSpace()
     {
-        $this->getSystemUser();
-        if ($this->info->system_user == 'pi') {
-            $this->info->freespace = $this->shell_exec("df -km / | tail -1 | awk '{print $4}'");
-        }
-        if ($this->info->system_user == 'odroid') {
-            $this->info->freespace = $this->shell_exec("df -km /dev/mmcblk0p2 | tail -1 | awk '{print $4}'");
-        }
+        $this->info->freespace = $this->shell_exec("df -Pm / | tail -1 | awk '{print $4}'");
         return $this->info->freespace;
     }
 

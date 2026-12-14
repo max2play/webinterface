@@ -1,0 +1,12 @@
+[Unit]
+Description=Max2Play Shairport Sync
+After=sound.target network-online.target avahi-daemon.service
+Wants=network-online.target avahi-daemon.service
+
+[Service]
+User=shairport-sync
+SupplementaryGroups=audio
+EnvironmentFile=/opt/max2play/audioplayer.conf
+ExecStart=/bin/bash /opt/max2play/trixie-player.sh shairport $SHAIRPORT_PARAMETER
+Restart=on-failure
+RestartSec=10

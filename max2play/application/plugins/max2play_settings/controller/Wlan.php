@@ -66,7 +66,7 @@ class Wlan extends Service
      * @param int $ajax
      * @return boolean
      */
-    public function setupAjaxWifi($ajax = 0, $ssid, $psk)
+    public function setupAjaxWifi($ajax, $ssid, $psk)
     {
         $progressfile = '/tmp/wifi_install_progress.txt';
         if ($ajax == 0) {
